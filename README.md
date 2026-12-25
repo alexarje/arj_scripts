@@ -40,8 +40,9 @@ pip install musicalgestures
 # PDF tools
 pip install PyPDF2 reportlab fpdf2
 
-# AI alt-text generation
-pip install transformers torch pillow requests tqdm
+# AI alt-text generation / image grid overlays
+pip install pillow
+pip install transformers torch requests tqdm
 
 # Audio annotation (nothing to install -- the scripts build their own venv on first run)
 python3 python/annotate_audio_folder_english.py --help
@@ -100,6 +101,8 @@ python3 python/video_extract_salient_frames.py recording.mp4 -o frames/
 | `video_normalize_audio.sh` | Level the speakers, then loudness-normalize audio → `*_norm.mp4`; `-p` for normalisation only, `-t` for another target |
 | `video_audio_export.sh` | Extract audio from each `.mp4` → `.aac` |
 | `split_video_left_right.sh` | Split one video into left/right halves |
+| `avi2mp4.sh` | Recursively convert `.avi` files to `.mp4` with GPU acceleration (`-f` to overwrite) |
+| `avi2mp4_cleanup.sh` | Verify `.avi`/`.mp4` pairs (resolution & duration) and delete matched `.avi` files (`--delete`) |
 
 ### Video — 360° / fisheye / Insta360
 
@@ -107,6 +110,9 @@ python3 python/video_extract_salient_frames.py recording.mp4 -o frames/
 |--------|-------------|
 | `insta360-to-equirectangular.sh` | Convert Insta360 `.insp` to equirectangular JPG |
 | `insp_timelapse.sh` | Build timelapse MP4 from `.insp` folder |
+| `insta360_timelapse.sh` | Rectilinear-cropped timelapse from `.insp` files ordered by EXIF date (`-t` preview, `-g` NVENC) |
+| `stitch360.sh` | Flatten GoPro Max `.360` or Insta360 `.insv` recordings to equirectangular MP4 |
+| `tune-insta360-fov.sh` | Measure seam mismatch across FOV values to calibrate `stitch360.sh -f` |
 | `defisheye_views.sh` | Generate rectilinear views from fisheye video |
 
 ### Images
@@ -139,6 +145,16 @@ bash/images_resize_1920px-rename.sh ~/Pictures/event
 | `count_words_pdf.sh` | Word count per PDF in a folder |
 | `html-to-pdf.sh` | Convert HTML files in a folder and merge to one PDF |
 | `extract_images.sh` | Extract embedded images from a PDF |
+
+### Archive maintenance
+
+| Script | Description |
+|--------|-------------|
+| `archive_cleanup.sh` | Scan for OS, Dropbox, and temp junk on an archive drive (dry-run by default; `--delete` to remove) |
+| `archive_dedup.sh` | Find byte-identical duplicates across a folder (report, `--hardlink`, or `--delete`) |
+| `archive_large_files.sh` | Report large files and flag older/high-bitrate videos as re-encode candidates |
+| `archive_triage.sh` | Report (or `--move`) cold files unmodified for N days (default 5 years) |
+| `archive_wav2flac.sh` | Recursively convert integer WAV/AIFF to lossless FLAC (optional verified `--delete-originals`) |
 
 ### Filesystem / web
 
@@ -190,6 +206,7 @@ file's own score distribution.
 
 | Script | Description | Packages |
 |--------|-------------|----------|
+| `image_add_grid.py` | Copy images with 3×3 (or NxM) composition gridlines and center crosshair | pillow |
 | `generate_alt_text.py` | AI image captions for Hugo markdown | transformers, torch |
 | `transparent-circle.py` | Pillow example snippet (circular alpha mask) — not a CLI tool |
 

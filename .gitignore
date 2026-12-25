@@ -6,13 +6,15 @@ __pycache__/
 venv/
 .env
 
-# OS / editor
+# OS / editor / local tools
 .DS_Store
 Thumbs.db
 *.swp
 *~
+.claude/
 
 # Script output (common defaults)
+*.log
 output.mp4
 *_norm.mp4
 *_optimized.jpg
